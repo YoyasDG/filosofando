@@ -2,6 +2,7 @@ title: Filosofando
 description: Todo lo que he pensado en voz alta con Claude, y a dónde llegué.
 lang: es
 timezone: America/Mexico_City
+future: true
 baseurl: /filosofando
 
 # Inicial que aparece en el avatar del historial de chat
