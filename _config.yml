@@ -1,0 +1,14 @@
+title: Filosofando
+description: Cuaderno de pensamientos, preguntas y conclusiones.
+lang: es
+theme: minima
+
+show_excerpts: true
+
+minima:
+  date_format: "%d/%m/%Y"
+
+exclude:
+  - README.md
+  - CLAUDE.md
+  - plantilla.md
