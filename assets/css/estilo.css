@@ -1,0 +1,122 @@
+/* Basado en el diseño "Pensamientos" (paleta Brisa) */
+:root {
+  --fondo: #f7f4ee;
+  --papel: #fffdf9;
+  --tinta: #2a211c;
+  --tinta-2: #5f554c;
+  --linea: #ddd5c8;
+  --linea-2: #8f8476;
+  --azul: #3d5f9e;
+  --azul-claro: #8fa9d6;
+  --arena: #d4bf93;
+  --rojo: #c8463d;
+  --burbuja: #ece6dc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--fondo); color: var(--tinta);
+  font: 400 15px/22px 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--azul); }
+a:hover { color: var(--tinta); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+.serif { font-family: Fraunces, Georgia, serif; font-weight: 600; }
+.mono { font: 500 13px/18px 'JetBrains Mono', ui-monospace, monospace; color: var(--tinta-2); }
+.sub { font-size: 13px; line-height: 18px; color: var(--tinta-2); }
+.eyebrow { margin: 0; font: 600 12px/16px 'DM Sans', sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-2); }
+.rayas { background: repeating-linear-gradient(90deg, var(--azul-claro) 0 8px, var(--fondo) 8px 12px); }
+
+/* Etiquetas de estado */
+.badge { font: 600 12px/16px 'DM Sans', sans-serif; letter-spacing: .04em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+.b-concluido { background: #dcefef; color: #256a72; }
+.b-curso { background: #f3ead6; color: #7a581b; }
+.b-pausa { background: #ece6dc; color: #5f554c; }
+.b-nuevo { background: #dfe7f5; color: #3d5f9e; }
+
+/* ---------- Índice ---------- */
+.indice { max-width: 1120px; margin: 0 auto; padding: 48px 32px 64px; display: flex; flex-direction: column; gap: 32px; }
+.indice header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.indice .intro { display: flex; flex-direction: column; gap: 12px; flex: 1 1 420px; }
+.marca { font: 600 22px/28px Fraunces, Georgia, serif; color: var(--tinta); text-decoration: none; }
+.indice h1 { margin: 0; font: 600 56px/60px Fraunces, Georgia, serif; letter-spacing: -0.02em; }
+.indice .intro p { margin: 0; max-width: 480px; color: var(--tinta-2); font-size: 17px; line-height: 26px; }
+.formas { display: flex; align-items: flex-end; gap: 16px; flex: none; }
+.formas .col { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 8px; border-top: 1px solid var(--linea); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 16px; }
+.chip { font: 600 14px/20px 'DM Sans', sans-serif; padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; background: var(--papel); color: var(--tinta); border: 1px solid var(--linea-2); }
+.chip[aria-pressed="true"] { background: var(--azul); color: #fff; border-color: var(--azul); }
+.buscar { padding-top: 16px; flex: 0 1 300px; }
+.buscar input { font: 400 15px/22px 'DM Sans', sans-serif; color: var(--tinta); background: var(--papel); border: 1px solid var(--linea-2); border-radius: 6px; padding: 10px 12px; min-height: 44px; width: 100%; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.card { text-decoration: none; color: var(--tinta); background: var(--papel); border: 1px solid var(--linea); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px; min-height: 176px; }
+.card:hover { border-color: var(--linea-2); color: var(--tinta); }
+.card .fila { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card h2 { margin: 0; font: 600 18px/26px 'DM Sans', sans-serif; }
+.card p { margin: 0; color: var(--tinta-2); flex: 1; }
+.vacio { color: var(--tinta-2); }
+
+/* ---------- Pensamiento ---------- */
+.pensamiento { max-width: 760px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 32px; }
+.pensamiento nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.volver { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: 600 14px/20px 'DM Sans', sans-serif; text-decoration: none; }
+.pensamiento header { display: flex; flex-direction: column; gap: 12px; }
+.pensamiento header .fila { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pensamiento h1 { margin: 0; font: 600 40px/46px Fraunces, Georgia, serif; letter-spacing: -0.02em; }
+.etiqueta { font-size: 13px; line-height: 18px; color: var(--tinta-2); }
+.caja { background: var(--papel); border: 1px solid var(--linea); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.caja .cuerpo { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.conclusion { margin: 0; font: 600 26px/34px Fraunces, Georgia, serif; letter-spacing: -0.01em; }
+.puntos { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.puntos li { display: flex; gap: 12px; }
+.puntos li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 999px; background: var(--arena); }
+
+/* Resumen filosófico */
+.resumen { font-size: 16px; line-height: 26px; }
+.resumen > :first-child { margin-top: 0; }
+.resumen > :last-child { margin-bottom: 0; }
+.resumen h2 { font: 600 12px/16px 'DM Sans', sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-2); margin: 28px 0 8px; }
+.resumen h3 { font: 600 20px/28px Fraunces, Georgia, serif; margin: 24px 0 8px; }
+.resumen p { margin: 0 0 14px; }
+.resumen blockquote { margin: 16px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--arena); color: var(--tinta-2); }
+.resumen ul, .resumen ol { padding-left: 22px; margin: 0 0 14px; }
+.resumen li { margin-bottom: 6px; }
+.resumen .notas-claude { background: var(--fondo); border-radius: 12px; padding: 16px 18px; margin-top: 20px; }
+
+/* Historial de chat */
+.historial-cab { display: flex; align-items: center; gap: 12px; padding: 16px 24px; border-bottom: 1px solid var(--linea); }
+.avatares { display: flex; }
+.avatar { width: 32px; height: 32px; border-radius: 999px; color: var(--tinta); font: 600 12px/32px 'DM Sans', sans-serif; text-align: center; }
+.avatar.yo { background: var(--azul-claro); }
+.avatar.ia { background: var(--arena); margin-left: -8px; box-shadow: 0 0 0 2px var(--papel); }
+.historial-cab h2 { margin: 0; font: 600 18px/26px 'DM Sans', sans-serif; }
+.chat { padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 3px; }
+.me, .ai { max-width: 80%; padding: 8px 14px; font-size: 16px; line-height: 22px; border-radius: 20px; }
+.me { align-self: flex-end; background: var(--azul); color: #fff; }
+.ai { align-self: flex-start; background: var(--burbuja); color: var(--tinta); }
+.me.end { border-bottom-right-radius: 6px; }
+.ai.end { border-bottom-left-radius: 6px; }
+.me.cambio, .ai.cambio { margin-top: 8px; }
+.me p, .ai p { margin: 0; }
+.me p + p, .ai p + p, .me ul, .ai ul, .me ol, .ai ol, .me blockquote, .ai blockquote { margin-top: 8px; }
+.me ul, .ai ul, .me ol, .ai ol { margin-bottom: 0; padding-left: 20px; }
+.me blockquote, .ai blockquote { margin-left: 0; margin-right: 0; padding-left: 12px; border-left: 2px solid currentColor; opacity: .85; }
+.me a { color: #fff; }
+.stamp { align-self: center; font-size: 12px; line-height: 16px; color: var(--tinta-2); margin: 12px 0 4px; }
+.stamp b { font-weight: 600; }
+.pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--linea); background: var(--fondo); }
+.boton { font: 600 14px/20px 'DM Sans', sans-serif; padding: 12px 16px; min-height: 44px; border-radius: 10px; background: var(--azul); color: #fff; text-decoration: none; display: inline-flex; align-items: center; }
+.boton:hover { background: var(--tinta); color: #fff; }
+
+@media (max-width: 600px) {
+  .indice { padding: 32px 20px 48px; }
+  .indice h1 { font-size: 44px; line-height: 48px; }
+  .formas { display: none; }
+  .pensamiento h1 { font-size: 32px; line-height: 38px; }
+  .conclusion { font-size: 22px; line-height: 30px; }
+  .me, .ai { max-width: 88%; }
+  .chat, .caja .cuerpo { padding-left: 16px; padding-right: 16px; }
+}

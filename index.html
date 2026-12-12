@@ -1,0 +1,81 @@
+---
+layout: default
+title: Pensamientos
+---
+<main class="indice">
+  <header>
+    <div class="intro">
+      <span class="marca">{{ site.title }}</span>
+      <h1>Pensamientos</h1>
+      <p>{{ site.description }} Elige uno para ver la conclusión y la conversación completa.</p>
+    </div>
+    <div class="formas" aria-hidden="true">
+      <div class="rayas" style="width:120px;height:168px;border-radius:16px"></div>
+      <div class="col">
+        <div style="width:40px;height:40px;border-radius:999px;background:var(--rojo)"></div>
+        <div style="width:88px;height:104px;border-radius:16px;background:var(--arena)"></div>
+      </div>
+      <div style="width:72px;height:136px;border-radius:16px;background:var(--tinta)"></div>
+    </div>
+  </header>
+
+  <div class="barra">
+    <div class="chips" role="group" aria-label="Filtrar pensamientos">
+      <button class="chip" data-filtro="todos" aria-pressed="true">Todos</button>
+      <button class="chip" data-filtro="curso" aria-pressed="false">En curso</button>
+      <button class="chip" data-filtro="concluido" aria-pressed="false">Concluidos</button>
+      <button class="chip" data-filtro="pausa" aria-pressed="false">En pausa</button>
+    </div>
+    <div class="buscar">
+      <label for="buscar" class="oculto">Buscar un pensamiento</label>
+      <input id="buscar" type="search" placeholder="Buscar un pensamiento…">
+    </div>
+  </div>
+
+  <p class="eyebrow" id="cuenta">{{ site.posts.size }} {% if site.posts.size == 1 %}pensamiento{% else %}pensamientos{% endif %}</p>
+
+  <div class="rejilla" id="rejilla">
+    {%- for post in site.posts -%}
+    {%- assign num = post.numero | prepend: "00" | slice: -3, 3 -%}
+    {%- capture texto -%}{{ post.title }} {{ post.resumen_corto }} {{ post.etiquetas | join: " " }}{%- endcapture -%}
+    <a class="card" href="{{ post.url | relative_url }}" data-estado="{{ post.estado | default: 'nuevo' }}" data-texto="{{ texto | strip_html | escape }}">
+      <div class="fila">
+        <span class="mono">P-{{ num }}</span>
+        {% include estado.html e=post.estado %}
+      </div>
+      <h2>{{ post.title }}</h2>
+      <p>{{ post.resumen_corto }}</p>
+      <span class="sub">{% include fecha.html d=post.date %} · {{ post.mensajes.size }} mensajes</span>
+    </a>
+    {%- endfor -%}
+  </div>
+  <p class="vacio" id="vacio" hidden>No hay pensamientos que coincidan.</p>
+</main>
+
+<script>
+(function () {
+  var filtro = 'todos', q = '';
+  var cards = [].slice.call(document.querySelectorAll('#rejilla .card'));
+  var chips = [].slice.call(document.querySelectorAll('.chip'));
+  var cuenta = document.getElementById('cuenta');
+  var vacio = document.getElementById('vacio');
+  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function aplicar() {
+    var n = 0;
+    cards.forEach(function (c) {
+      var ok = (filtro === 'todos' || c.dataset.estado === filtro) && (!q || norm(c.dataset.texto).indexOf(q) !== -1);
+      c.hidden = !ok; if (ok) n++;
+    });
+    cuenta.textContent = n + (n === 1 ? ' pensamiento' : ' pensamientos');
+    vacio.hidden = n !== 0;
+  }
+  chips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      filtro = b.dataset.filtro;
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      aplicar();
+    });
+  });
+  document.getElementById('buscar').addEventListener('input', function (e) { q = norm(e.target.value.trim()); aplicar(); });
+})();
+</script>

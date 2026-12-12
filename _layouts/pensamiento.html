@@ -1,0 +1,90 @@
+---
+layout: default
+---
+{%- assign num = page.numero | prepend: "00" | slice: -3, 3 -%}
+{%- assign dias = "Dom,Lun,Mar,Mié,Jue,Vie,Sáb" | split: "," -%}
+{%- assign meses = "ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic" | split: "," -%}
+<main class="pensamiento">
+  <nav>
+    <a class="volver" href="{{ '/' | relative_url }}">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"></path></svg>
+      Todos los pensamientos</a>
+    <a class="marca" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  </nav>
+
+  <header>
+    <div class="fila">
+      <span class="mono">P-{{ num }}</span>
+      {% include estado.html e=page.estado %}
+      {% if page.etiquetas.size > 0 %}<span class="etiqueta">{{ page.etiquetas | join: " · " }}</span>{% endif %}
+    </div>
+    <h1>{{ page.title }}</h1>
+    <p class="sub">
+      Iniciado el {% include fecha.html d=page.inicio hora=true %}
+      {%- if page.cierre %} · Cerrado el {% include fecha.html d=page.cierre hora=true %}{% endif %}
+      · {{ page.mensajes.size }} mensajes
+    </p>
+  </header>
+
+  {% if page.conclusion %}
+  <section class="caja" aria-labelledby="concl">
+    <div class="rayas" aria-hidden="true" style="height:16px"></div>
+    <div class="cuerpo">
+      <h2 id="concl" class="eyebrow">A lo que llegué</h2>
+      <p class="conclusion">{{ page.conclusion }}</p>
+      {% if page.puntos %}
+      <ul class="puntos">
+        {% for p in page.puntos %}<li><span>{{ p | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="caja" aria-labelledby="res">
+    <div class="cuerpo">
+      <h2 id="res" class="eyebrow">Resumen filosófico</h2>
+      <div class="resumen">{{ content }}</div>
+    </div>
+  </section>
+
+  {% if page.mensajes %}
+  <section class="caja" aria-labelledby="hist">
+    <div class="historial-cab">
+      <div class="avatares" aria-hidden="true">
+        <span class="avatar yo">{{ site.autor | slice: 0 }}</span>
+        <span class="avatar ia">C</span>
+      </div>
+      <div>
+        <h2 id="hist">Historial de chat</h2>
+        <span class="sub">{{ site.autor }} y Claude</span>
+      </div>
+    </div>
+    <div class="chat">
+      {%- assign wd = page.inicio | date: "%w" | plus: 0 -%}
+      {%- assign mi = page.inicio | date: "%-m" | minus: 1 -%}
+      <p class="stamp"><b>{{ dias[wd] }} {{ page.inicio | date: "%-d" }} {{ meses[mi] }}</b> {{ page.inicio | date: "%H:%M" }}</p>
+      {%- for m in page.mensajes -%}
+        {%- assign i = forloop.index0 -%}
+        {%- assign ni = i | plus: 1 -%}
+        {%- assign nx = page.mensajes[ni] -%}
+        {%- assign clase = "ai" -%}{%- if m.de == "yo" -%}{%- assign clase = "me" -%}{%- endif -%}
+        {%- assign fin = false -%}
+        {%- if forloop.last or nx.de != m.de or nx.hora -%}{%- assign fin = true -%}{%- endif -%}
+        {%- assign cambio = false -%}
+        {%- unless forloop.first -%}
+          {%- assign pi = i | minus: 1 -%}{%- assign pv = page.mensajes[pi] -%}
+          {%- if pv.de != m.de -%}{%- assign cambio = true -%}{%- endif -%}
+        {%- endunless -%}
+        {%- if m.hora and forloop.first == false -%}<p class="stamp">{{ m.hora }}</p>{%- assign cambio = false -%}{%- endif %}
+      <div class="{{ clase }}{% if fin %} end{% endif %}{% if cambio %} cambio{% endif %}">{{ m.texto | markdownify }}</div>
+      {%- endfor %}
+    </div>
+    <div class="pie">
+      <span class="sub">¿Algo cambió? Puedes seguir desde aquí.</span>
+      {%- capture retomar -%}Claude, hay que filosofar. Retomemos el pensamiento P-{{ num }}: "{{ page.title }}"{%- endcapture %}
+      <a class="boton" href="https://claude.ai/new?q={{ retomar | url_encode }}" target="_blank" rel="noopener">Retomar este pensamiento</a>
+    </div>
+  </section>
+  {% endif %}
+</main>

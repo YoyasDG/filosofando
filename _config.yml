@@ -1,12 +1,13 @@
 title: Filosofando
-description: Cuaderno de pensamientos, preguntas y conclusiones.
+description: Todo lo que he pensado en voz alta con Claude, y a dónde llegué.
 lang: es
-theme: minima
+timezone: America/Mexico_City
+baseurl: /filosofando
 
-show_excerpts: true
+# Inicial que aparece en el avatar del historial de chat
+autor: Joia
 
-minima:
-  date_format: "%d/%m/%Y"
+permalink: /p/:year/:month/:day/:title/
 
 exclude:
   - README.md

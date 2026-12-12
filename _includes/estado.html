@@ -1,0 +1,6 @@
+{%- case include.e -%}
+{%- when "concluido" -%}<span class="badge b-concluido">Concluido</span>
+{%- when "curso" -%}<span class="badge b-curso">En curso</span>
+{%- when "pausa" -%}<span class="badge b-pausa">En pausa</span>
+{%- else -%}<span class="badge b-nuevo">Nuevo</span>
+{%- endcase -%}
